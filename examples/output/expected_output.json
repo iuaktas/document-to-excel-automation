@@ -1,0 +1,9 @@
+{
+  "product": "Industrial Pump A12",
+  "manufacturer": "ABC Engineering",
+  "temperature_min": 12.0,
+  "temperature_max": 85.0,
+  "pressure_operating": 4.5,
+  "pressure_design": 7.0,
+  "flow_rate": 120.0
+}
