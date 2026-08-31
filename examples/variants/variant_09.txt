@@ -1,0 +1,7 @@
+Equipment: Filter F-8
+Manufacturer: PureFlow
+Temperature-Min: 4 C
+Temperature-Max: 55 C
+Pressure-Operating: 2.5 bar
+Pressure-Design: 4.0 bar
+Nominal Flow: 40 m3/h

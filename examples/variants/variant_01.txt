@@ -1,0 +1,7 @@
+Product: Industrial Pump A12
+Manufacturer: ABC Engineering
+Minimum Temperature: 12 C
+Maximum Temperature: 85 C
+Operating Pressure: 4.5 bar
+Design Pressure: 7.0 bar
+Flow Rate: 120 m3/h

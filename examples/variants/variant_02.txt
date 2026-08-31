@@ -1,0 +1,7 @@
+Equipment: Process Pump PX-7
+Vendor: Delta Fluid Systems
+Min. Temp: 53.6 F
+Max. Temp: 185 F
+Working Pressure: 450 kPa
+Rated Pressure: 0.7 MPa
+Rated Flow: 2000 L/min

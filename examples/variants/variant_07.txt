@@ -1,0 +1,7 @@
+Model: Pump Lite
+Vendor: Example Engineering
+Min Temperature: 10
+Max Temperature: 80
+Operating Pressure: 4 bar
+Design Pressure: 6 bar
+Flow Rate: 100 m3/h

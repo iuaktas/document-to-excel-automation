@@ -1,0 +1,7 @@
+Product: Heat Exchanger HX-9
+Manufacturer: ThermalWorks
+Lower Allowable Temperature: 32 F
+Upper Allowable Temperature: 212 F
+Pressure / Operating: 72.5 psi
+Pressure / Design: 116 psi
+Flow Rate: 90 m3/hr

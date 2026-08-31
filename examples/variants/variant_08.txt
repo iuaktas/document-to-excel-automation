@@ -1,0 +1,7 @@
+Product: Skid Unit S-2
+Supplier: Modular Systems
+Minimum Temperature: 0 C
+Maximum Temperature: 60 C
+Operating Pressure: 300 kPa
+Design Pressure: 5 bar
+Flow Rate: 900 L/min

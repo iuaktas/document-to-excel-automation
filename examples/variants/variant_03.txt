@@ -1,0 +1,7 @@
+Model: Valve V-300
+Supplier: Northstar Controls
+Lower Temperature Limit - -10 C
+Upper Temperature Limit - 120 C
+Normal Operating Pressure - 5.0 bar
+MAWP - 8 bar
+Nominal Flow - 60 m3/h

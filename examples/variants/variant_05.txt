@@ -1,0 +1,7 @@
+Equipment: Compressor C55
+Make: AeroMachines
+Temperature Min: -20 C
+Temperature Max: 95 C
+Operating Pressure: 0.55 MPa
+Design Pressure: 850 kPa
+Capacity: 140 m3/h

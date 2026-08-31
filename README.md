@@ -203,3 +203,18 @@ The goal is not simply to convert PDF text into Excel. The project explores a mo
 ## License
 
 MIT
+## V2 Foundation — More Robust Extraction
+
+The repository now includes a V2 foundation that keeps the original deterministic workflow but makes the extraction engine significantly more realistic:
+
+- Multiple label variants for the same engineering field
+- Unit normalization for temperature, pressure and flow
+- Source-line traceability for every extracted field
+- Field-level confidence scores
+- Human-review status for uncertain values
+- 10 variant datasheet fixtures used as regression tests
+- Backward-compatible flat output for Excel generation
+
+Example: `53.6 F`, `Minimum Temperature: 12 C`, and `Lower Temperature Limit: 12 C` can all map to the same canonical `temperature_min` field. Pressure values such as kPa, MPa and psi are normalized to bar.
+
+> Current V2 foundation is still deterministic. The next milestone will connect an LLM extractor to the same structured output contract, allowing unseen labels and more complex document layouts without changing validation or Excel-generation layers.

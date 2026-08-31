@@ -1,0 +1,7 @@
+Product: Pump M1
+Manufacturer: Demo Corp
+Minimum Operating Temperature = 5 Celsius
+Maximum Operating Temperature = 70 Celsius
+Working Pressure = 3.2 bar
+Maximum Allowable Working Pressure = 6.4 bar
+Rated Flow = 150 m3/h

@@ -1,0 +1,7 @@
+Product: Reactor R2
+Manufacturer: ProcessLab
+Lower Temperature Limit: 68 F
+Upper Temperature Limit: 302 F
+Working Pressure: 725 psi
+Design Pressure: 60 bar
+Flow Rate: 20 m3/h
