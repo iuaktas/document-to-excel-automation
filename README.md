@@ -44,7 +44,7 @@ Completed Excel workbook
 The extraction layer never writes directly to Excel. Data is first converted to a structured representation, validated, and only then mapped to spreadsheet cells. This keeps the workflow easier to test, debug, and extend.
 
 ## Example
-
+![Document-to-Excel Automation Workflow](assets/images/workflow-demo.png)
 Input document:
 
 ```text
