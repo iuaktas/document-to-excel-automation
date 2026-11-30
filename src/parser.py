@@ -22,6 +22,12 @@ class FieldEvidence:
     extractor: str = "rule-based-v2"
 
 
+@dataclass(frozen=True)
+class SourceLine:
+    text: str
+    line_number: int
+
+
 @dataclass
 class ExtractedData:
     product: Optional[str] = None
@@ -107,6 +113,76 @@ NUMBER_UNIT_RE = re.compile(
 )
 
 
+def _label_patterns() -> list[str]:
+    patterns: list[str] = []
+    for variants in META_PATTERNS.values():
+        patterns.extend(pattern for pattern, _ in variants)
+    for variants in FIELD_PATTERNS.values():
+        patterns.extend(pattern for pattern, _ in variants)
+    return patterns
+
+
+def _is_known_label_only(line: str) -> bool:
+    """Return True when an OCR line contains only a supported field label."""
+    candidate = re.sub(r"\s*[:=\-–—]\s*$", "", line.strip())
+    if not candidate:
+        return False
+    return any(
+        re.fullmatch(rf"(?:{pattern})", candidate, flags=re.I)
+        for pattern in _label_patterns()
+    )
+
+
+def _prepare_lines(text: str) -> list[SourceLine]:
+    """
+    Build parser candidates while preserving the original source line number.
+
+    OCR engines often preserve table columns by emitting a label and its value
+    on consecutive lines, for example::
+
+        Operating Pressure:
+        4.5 bar
+
+    The deterministic parser historically expected ``label: value`` on one
+    line.  Merge only recognized label-only lines with the next non-empty line
+    so native text behavior stays unchanged and evidence still points to the
+    original label line.
+    """
+    raw_lines = text.splitlines()
+    prepared: list[SourceLine] = []
+    index = 0
+
+    while index < len(raw_lines):
+        line = raw_lines[index].strip()
+        if not line:
+            index += 1
+            continue
+
+        if _is_known_label_only(line):
+            next_index = index + 1
+            while next_index < len(raw_lines) and not raw_lines[next_index].strip():
+                next_index += 1
+
+            if next_index < len(raw_lines):
+                next_text = raw_lines[next_index].strip()
+                # Do not swallow the next field label if this field has no value.
+                if next_text and not _is_known_label_only(next_text):
+                    separator = " " if re.search(r"[:=\-–—]\s*$", line) else ": "
+                    prepared.append(
+                        SourceLine(
+                            text=f"{line}{separator}{next_text}",
+                            line_number=index + 1,
+                        )
+                    )
+                    index = next_index + 1
+                    continue
+
+        prepared.append(SourceLine(text=line, line_number=index + 1))
+        index += 1
+
+    return prepared
+
+
 def _review_status(confidence: float, unit: Optional[str], field_name: str) -> str:
     if confidence < 0.90:
         return "review"
@@ -115,9 +191,10 @@ def _review_status(confidence: float, unit: Optional[str], field_name: str) -> s
     return "accepted"
 
 
-def _extract_meta(lines: list[str], result: ExtractedData) -> None:
-    for line_number, raw_line in enumerate(lines, start=1):
-        line = raw_line.strip()
+def _extract_meta(lines: list[SourceLine], result: ExtractedData) -> None:
+    for source_line in lines:
+        line_number = source_line.line_number
+        line = source_line.text.strip()
         if not line:
             continue
         for field_name, patterns in META_PATTERNS.items():
@@ -144,9 +221,10 @@ def _extract_meta(lines: list[str], result: ExtractedData) -> None:
                 break
 
 
-def _extract_numeric(lines: list[str], result: ExtractedData) -> None:
-    for line_number, raw_line in enumerate(lines, start=1):
-        line = raw_line.strip()
+def _extract_numeric(lines: list[SourceLine], result: ExtractedData) -> None:
+    for source_line in lines:
+        line_number = source_line.line_number
+        line = source_line.text.strip()
         if not line:
             continue
         for field_name, patterns in FIELD_PATTERNS.items():
@@ -199,7 +277,7 @@ def parse_vendor_text(text: str) -> ExtractedData:
     unit normalization, source evidence, confidence and review status.
     The same output contract can later be populated by an LLM extractor.
     """
-    lines = text.splitlines()
+    lines = _prepare_lines(text)
     result = ExtractedData()
     _extract_meta(lines, result)
     _extract_numeric(lines, result)
